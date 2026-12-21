@@ -13,8 +13,8 @@ export declare namespace BulkEmailValidateResponse {
             validEmail: Item.ValidEmail;
             validSyntax: boolean;
             domain: Item.Domain;
-            account: Item.Account;
-            dns: Item.Dns;
+            account?: Item.Account | undefined;
+            dns?: Item.Dns | undefined;
             ip?: string | undefined;
             address?: Item.Address | undefined;
         }
@@ -31,9 +31,9 @@ export declare namespace BulkEmailValidateResponse {
             type ValidEmail = (typeof ValidEmail)[keyof typeof ValidEmail];
             interface Domain {
                 name: string;
-                disposable: boolean;
-                spam: boolean;
-                free: boolean;
+                disposable?: boolean | undefined;
+                spam?: boolean | undefined;
+                free?: boolean | undefined;
                 catchAll?: boolean | undefined;
                 validDomain: boolean;
             }
@@ -56,8 +56,8 @@ export declare namespace BulkEmailValidateResponse {
                     threat_score: number;
                     is_tor: boolean;
                     is_proxy: boolean;
-                    proxy_type: string;
-                    proxy_provider: string;
+                    proxy_type?: string | undefined;
+                    proxy_provider?: string | undefined;
                     is_anonymous: boolean;
                     is_known_attacker: boolean;
                     is_spam: boolean;

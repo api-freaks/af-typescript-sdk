@@ -57,9 +57,9 @@ export declare namespace DomainSslLookupResponse {
                 pemRaw: string;
             }
             interface Extensions {
-                authorityKeyIdentifier: string;
-                subjectKeyIdentifier: string;
-                keyUsages: string[];
+                authorityKeyIdentifier?: string | undefined;
+                subjectKeyIdentifier?: string | undefined;
+                keyUsages?: string[] | undefined;
                 extendedKeyUsages?: string[] | undefined;
                 crlDistributionPoints?: string[] | undefined;
                 authorityInfoAccess?: Extensions.AuthorityInfoAccess | undefined;

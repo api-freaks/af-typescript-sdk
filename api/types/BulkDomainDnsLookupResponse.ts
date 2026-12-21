@@ -19,7 +19,7 @@ export namespace BulkDomainDnsLookupResponse {
             domainRegistered?: boolean | undefined;
             /** Queried IP address, present when this result is for reverse DNS (PTR) enrichment instead of a domain name. */
             ipAddress?: string | undefined;
-            dnsTypes: Item.DnsTypes;
+            dnsTypes?: Item.DnsTypes | undefined;
             /** List of DNS records, each based on its type. */
             dnsRecords: Item.DnsRecords.Item[];
         }

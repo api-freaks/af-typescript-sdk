@@ -56,9 +56,9 @@ export namespace AsnWhoisLookupResponse {
         status: boolean;
         whois_server: string;
         aut_nums: ParsedWhoisResponse.AutNums.Item[];
-        organization: ParsedWhoisResponse.Organization;
+        organization?: ParsedWhoisResponse.Organization | undefined;
         technical_contacts: ParsedWhoisResponse.TechnicalContacts.Item[];
-        abuse_contacts: ParsedWhoisResponse.AbuseContacts.Item[];
+        abuse_contacts?: ParsedWhoisResponse.AbuseContacts.Item[] | undefined;
         /** Timestamp when the WHOIS query was executed, in `YYYY-MM-DD HH:mm:ss` format — not ISO 8601 (no `T` separator, no milliseconds, no `Z`). */
         query_time?: string | undefined;
         /** Raw referral WHOIS (rwhois) text, when the registry delegates to a referral server. */
@@ -73,16 +73,16 @@ export namespace AsnWhoisLookupResponse {
         export namespace AutNums {
             export interface Item {
                 aut_num: string;
-                as_handle: string;
-                as_name: string;
+                as_handle?: string | undefined;
+                as_name?: string | undefined;
                 tech_contacts: string[];
-                abuse_contacts: string[];
-                date_created: string;
-                date_updated: string;
+                abuse_contacts?: string[] | undefined;
+                date_created?: string | undefined;
+                date_updated?: string | undefined;
                 source: string;
-                description?: string | undefined;
+                description?: string[] | undefined;
                 country?: string | undefined;
-                status?: string[] | undefined;
+                status?: string | undefined;
                 member_of?: string[] | undefined;
                 import_via?: string[] | undefined;
                 import?: string[] | undefined;
@@ -118,8 +118,8 @@ export namespace AsnWhoisLookupResponse {
         export namespace TechnicalContacts {
             export interface Item {
                 handle: string;
-                name: string;
-                email: string[];
+                name?: string | undefined;
+                email?: string[] | undefined;
                 phone?: string[] | undefined;
                 source?: string | undefined;
             }
@@ -130,8 +130,8 @@ export namespace AsnWhoisLookupResponse {
         export namespace AbuseContacts {
             export interface Item {
                 handle: string;
-                name: string;
-                email: string[];
+                name?: string | undefined;
+                email?: string[] | undefined;
                 phone?: string[] | undefined;
                 source?: string | undefined;
             }

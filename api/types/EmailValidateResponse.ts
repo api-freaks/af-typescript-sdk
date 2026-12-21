@@ -8,8 +8,8 @@ export interface EmailValidateResponse {
     validEmail: EmailValidateResponse.ValidEmail;
     validSyntax: boolean;
     domain: EmailValidateResponse.Domain;
-    account: EmailValidateResponse.Account;
-    dns: EmailValidateResponse.Dns;
+    account?: EmailValidateResponse.Account | undefined;
+    dns?: EmailValidateResponse.Dns | undefined;
     ip?: string | undefined;
     address?: EmailValidateResponse.Address | undefined;
 }
@@ -28,9 +28,9 @@ export namespace EmailValidateResponse {
 
     export interface Domain {
         name: string;
-        disposable: boolean;
-        spam: boolean;
-        free: boolean;
+        disposable?: boolean | undefined;
+        spam?: boolean | undefined;
+        free?: boolean | undefined;
         catchAll?: boolean | undefined;
         validDomain: boolean;
     }
@@ -57,8 +57,8 @@ export namespace EmailValidateResponse {
             threat_score: number;
             is_tor: boolean;
             is_proxy: boolean;
-            proxy_type: string;
-            proxy_provider: string;
+            proxy_type?: string | undefined;
+            proxy_provider?: string | undefined;
             is_anonymous: boolean;
             is_known_attacker: boolean;
             is_spam: boolean;
