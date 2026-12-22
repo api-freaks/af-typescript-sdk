@@ -7,7 +7,7 @@ export interface DomainDnsLookupResponse {
     domainName?: string | undefined;
     /** Indicates whether the domain is registered. */
     domainRegistered?: boolean | undefined;
-    dnsTypes: DomainDnsLookupResponse.DnsTypes;
+    dnsTypes?: DomainDnsLookupResponse.DnsTypes | undefined;
     /** List of DNS records, each based on its type. */
     dnsRecords: DomainDnsLookupResponse.DnsRecords.Item[];
     /** IP address queried (present when ipAddress parameter is used instead of host-name). */

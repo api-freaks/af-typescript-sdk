@@ -43,7 +43,7 @@ export namespace IbanValidateResponse {
         /** Branch code extracted from IBAN for some countries. */
         branch_code?: string | undefined;
         /** Country name extracted from IBAN. */
-        country: string;
+        country?: string | undefined;
         /** Alpha-2 standard country code extracted from IBAN. */
         country_iso2: string;
         /** City / branch name for respective bank extracted from IBAN for some countries. */
@@ -53,7 +53,7 @@ export namespace IbanValidateResponse {
         /** Account number extracted from IBAN */
         account?: string | undefined;
         /** Indicates whether given IBAN country supports Single Euro Payments Area (SEPA) */
-        sepa: boolean;
+        sepa?: boolean | undefined;
         /** Name of the branch or office. Null when not resolvable. */
         branch_name?: (string | null) | undefined;
         /** Type of institution: "FIIN" (financial institution) or "NFIN" (non-financial institution). Null when not resolvable. */
