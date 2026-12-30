@@ -154,11 +154,6 @@ async function getHeaders(args: Fetcher.Args): Promise<Headers> {
     return newHeaders;
 }
 
-function isJsonContentType(contentType: string | null): boolean {
-    const mediaType = contentType?.split(";")[0]?.trim().toLowerCase() ?? "";
-    return mediaType === "application/json" || mediaType === "text/json" || mediaType.endsWith("+json");
-}
-
 export async function fetcherImpl<R = unknown>(args: Fetcher.Args): Promise<APIResponse<R, Fetcher.Error>> {
     let url = args.url;
     if (args.queryString != null && args.queryString.length > 0) {
@@ -227,15 +222,27 @@ export async function fetcherImpl<R = unknown>(args: Fetcher.Args): Promise<APIR
                 logger.debug("HTTP request succeeded", metadata);
             }
             const body = await getResponseBody(response, args.responseType);
-            // Only a body the server labelled as JSON is an error here; void endpoints may return plain text.
-            if (
-                isResponseBodyError(body) &&
-                body.error.reason === "non-json" &&
-                isJsonContentType(response.headers.get("Content-Type"))
-            ) {
+            // Patched (fix_ts_non_json_success_body.py, TS-NONJSON): Fern reported a body that is not
+            // JSON as an error only when the Content-Type was JSON, and otherwise returned its private
+            // failure record as the response data (e.g. for `format: "xml"`). No operation in this API
+            // is void, so a body that cannot be parsed is always an error.
+            if (isResponseBodyError(body)) {
                 return {
                     ok: false,
                     error: body.error,
+                    rawResponse: toRawResponse(response),
+                };
+            }
+            // An empty body where JSON was expected used to resolve to `undefined`.
+            if (
+                body === undefined &&
+                (args.responseType == null || args.responseType === "json") &&
+                response.status !== 204 &&
+                response.status !== 205
+            ) {
+                return {
+                    ok: false,
+                    error: { reason: "body-is-null", statusCode: response.status },
                     rawResponse: toRawResponse(response),
                 };
             }
