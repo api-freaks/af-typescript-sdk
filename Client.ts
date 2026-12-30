@@ -3111,6 +3111,312 @@ export class ApifreaksApiClient {
     }
 
     /**
+     * Validates one email address and returns its deliverability status, reason, risk score, and domain, account and DNS details. Send `ip` to add geolocation and security data for that IP address.
+     *
+     * @param {ApifreaksApi.EmailValidateV2Request} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.RequestTimeoutError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.BadGatewayError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     await client.emailValidateV2({
+     *         apiKey: "apiKey",
+     *         email: "email"
+     *     })
+     */
+    public emailValidateV2(
+        request: ApifreaksApi.EmailValidateV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): core.HttpResponsePromise<ApifreaksApi.EmailValidateV2Response> {
+        return core.HttpResponsePromise.fromPromise(this.__emailValidateV2(request, requestOptions));
+    }
+
+    private async __emailValidateV2(
+        request: ApifreaksApi.EmailValidateV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): Promise<core.WithRawResponse<ApifreaksApi.EmailValidateV2Response>> {
+        const { apiKey, format, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            apiKey,
+            format: format != null ? format : undefined,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.ApifreaksApiEnvironment.Default,
+                "v2.0/email-validation/single",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as ApifreaksApi.EmailValidateV2Response, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new ApifreaksApi.BadRequestError(
+                        _response.error.body as ApifreaksApi.BadRequestErrorBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new ApifreaksApi.UnauthorizedError(
+                        _response.error.body as ApifreaksApi.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ApifreaksApi.PaymentRequiredError(
+                        _response.error.body as ApifreaksApi.PaymentRequiredErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ApifreaksApi.ForbiddenError(
+                        _response.error.body as ApifreaksApi.ForbiddenErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new ApifreaksApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 406:
+                    throw new ApifreaksApi.NotAcceptableError(
+                        _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 408:
+                    throw new ApifreaksApi.RequestTimeoutError(
+                        _response.error.body as ApifreaksApi.RequestTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new ApifreaksApi.ContentTooLargeError(
+                        _response.error.body as ApifreaksApi.ContentTooLargeErrorBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new ApifreaksApi.TooManyRequestsError(
+                        _response.error.body as ApifreaksApi.TooManyRequestsErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new ApifreaksApi.InternalServerError(
+                        _response.error.body as ApifreaksApi.InternalServerErrorBody,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new ApifreaksApi.BadGatewayError(
+                        _response.error.body as ApifreaksApi.BadGatewayErrorBody,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new ApifreaksApi.ServiceUnavailableError(
+                        _response.error.body as ApifreaksApi.ServiceUnavailableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new ApifreaksApi.GatewayTimeoutError(
+                        _response.error.body as ApifreaksApi.GatewayTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.ApifreaksApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/v2.0/email-validation/single",
+        );
+    }
+
+    /**
+     * Validates up to `100` email addresses and returns one result for each, in the same order as the request.
+     *
+     * @param {ApifreaksApi.BulkEmailValidateV2Request} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.RequestTimeoutError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.BadGatewayError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     await client.bulkEmailValidateV2({
+     *         apiKey: "apiKey",
+     *         emailData: [{
+     *                 email: "email"
+     *             }]
+     *     })
+     */
+    public bulkEmailValidateV2(
+        request: ApifreaksApi.BulkEmailValidateV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): core.HttpResponsePromise<ApifreaksApi.BulkEmailValidateV2Response> {
+        return core.HttpResponsePromise.fromPromise(this.__bulkEmailValidateV2(request, requestOptions));
+    }
+
+    private async __bulkEmailValidateV2(
+        request: ApifreaksApi.BulkEmailValidateV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): Promise<core.WithRawResponse<ApifreaksApi.BulkEmailValidateV2Response>> {
+        const { apiKey, format, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            apiKey,
+            format: format != null ? format : undefined,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.ApifreaksApiEnvironment.Default,
+                "v2.0/email-validation/bulk",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as ApifreaksApi.BulkEmailValidateV2Response,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new ApifreaksApi.BadRequestError(
+                        _response.error.body as ApifreaksApi.BadRequestErrorBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new ApifreaksApi.UnauthorizedError(
+                        _response.error.body as ApifreaksApi.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ApifreaksApi.PaymentRequiredError(
+                        _response.error.body as ApifreaksApi.PaymentRequiredErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ApifreaksApi.ForbiddenError(
+                        _response.error.body as ApifreaksApi.ForbiddenErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new ApifreaksApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 406:
+                    throw new ApifreaksApi.NotAcceptableError(
+                        _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 408:
+                    throw new ApifreaksApi.RequestTimeoutError(
+                        _response.error.body as ApifreaksApi.RequestTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new ApifreaksApi.ContentTooLargeError(
+                        _response.error.body as ApifreaksApi.ContentTooLargeErrorBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new ApifreaksApi.TooManyRequestsError(
+                        _response.error.body as ApifreaksApi.TooManyRequestsErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new ApifreaksApi.InternalServerError(
+                        _response.error.body as ApifreaksApi.InternalServerErrorBody,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new ApifreaksApi.BadGatewayError(
+                        _response.error.body as ApifreaksApi.BadGatewayErrorBody,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new ApifreaksApi.ServiceUnavailableError(
+                        _response.error.body as ApifreaksApi.ServiceUnavailableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new ApifreaksApi.GatewayTimeoutError(
+                        _response.error.body as ApifreaksApi.GatewayTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.ApifreaksApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2.0/email-validation/bulk");
+    }
+
+    /**
      * Validates a single phone number and returns detailed metadata including carrier, line type, geolocation, time zones, and standardized formats.
      *
      * @param {ApifreaksApi.PhoneValidateRequest} request
@@ -3122,6 +3428,7 @@ export class ApifreaksApiClient {
      * @throws {@link ApifreaksApi.ForbiddenError}
      * @throws {@link ApifreaksApi.NotFoundError}
      * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.RequestTimeoutError}
      * @throws {@link ApifreaksApi.ContentTooLargeError}
      * @throws {@link ApifreaksApi.TooManyRequestsError}
      * @throws {@link ApifreaksApi.InternalServerError}
@@ -3223,6 +3530,11 @@ export class ApifreaksApiClient {
                         _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
                         _response.rawResponse,
                     );
+                case 408:
+                    throw new ApifreaksApi.RequestTimeoutError(
+                        _response.error.body as ApifreaksApi.RequestTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
                 case 413:
                     throw new ApifreaksApi.ContentTooLargeError(
                         _response.error.body as ApifreaksApi.ContentTooLargeErrorBody,
@@ -3272,6 +3584,7 @@ export class ApifreaksApiClient {
      * @throws {@link ApifreaksApi.ForbiddenError}
      * @throws {@link ApifreaksApi.NotFoundError}
      * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.RequestTimeoutError}
      * @throws {@link ApifreaksApi.ContentTooLargeError}
      * @throws {@link ApifreaksApi.TooManyRequestsError}
      * @throws {@link ApifreaksApi.InternalServerError}
@@ -3395,6 +3708,11 @@ export class ApifreaksApiClient {
                 case 406:
                     throw new ApifreaksApi.NotAcceptableError(
                         _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 408:
+                    throw new ApifreaksApi.RequestTimeoutError(
+                        _response.error.body as ApifreaksApi.RequestTimeoutErrorBody,
                         _response.rawResponse,
                     );
                 case 413:
@@ -5422,6 +5740,447 @@ export class ApifreaksApiClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2.0/domain/whois/live");
+    }
+
+    /**
+     * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+     *
+     * @param {ApifreaksApi.DomainAvailabilityCheckV2Request} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.RequestTimeoutError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     await client.domainAvailabilityCheckV2({
+     *         apiKey: "apiKey",
+     *         domain: "domain"
+     *     })
+     */
+    public domainAvailabilityCheckV2(
+        request: ApifreaksApi.DomainAvailabilityCheckV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): core.HttpResponsePromise<ApifreaksApi.DomainAvailabilityCheckV2Response> {
+        return core.HttpResponsePromise.fromPromise(this.__domainAvailabilityCheckV2(request, requestOptions));
+    }
+
+    private async __domainAvailabilityCheckV2(
+        request: ApifreaksApi.DomainAvailabilityCheckV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): Promise<core.WithRawResponse<ApifreaksApi.DomainAvailabilityCheckV2Response>> {
+        const { apiKey, format, domain, source } = request;
+        const _queryParams: Record<string, unknown> = {
+            apiKey,
+            format: format != null ? format : undefined,
+            domain,
+            source: source != null ? source : undefined,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.ApifreaksApiEnvironment.Default,
+                "v2.0/domain/availability",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as ApifreaksApi.DomainAvailabilityCheckV2Response,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new ApifreaksApi.BadRequestError(
+                        _response.error.body as ApifreaksApi.BadRequestErrorBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new ApifreaksApi.UnauthorizedError(
+                        _response.error.body as ApifreaksApi.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ApifreaksApi.PaymentRequiredError(
+                        _response.error.body as ApifreaksApi.PaymentRequiredErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ApifreaksApi.ForbiddenError(
+                        _response.error.body as ApifreaksApi.ForbiddenErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new ApifreaksApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 406:
+                    throw new ApifreaksApi.NotAcceptableError(
+                        _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 408:
+                    throw new ApifreaksApi.RequestTimeoutError(
+                        _response.error.body as ApifreaksApi.RequestTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new ApifreaksApi.ContentTooLargeError(
+                        _response.error.body as ApifreaksApi.ContentTooLargeErrorBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new ApifreaksApi.TooManyRequestsError(
+                        _response.error.body as ApifreaksApi.TooManyRequestsErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new ApifreaksApi.InternalServerError(
+                        _response.error.body as ApifreaksApi.InternalServerErrorBody,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new ApifreaksApi.ServiceUnavailableError(
+                        _response.error.body as ApifreaksApi.ServiceUnavailableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new ApifreaksApi.GatewayTimeoutError(
+                        _response.error.body as ApifreaksApi.GatewayTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.ApifreaksApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/v2.0/domain/availability");
+    }
+
+    /**
+     * Check the availability of a list of domains. Up to `100 entries per request`, counted before repeats are removed. Each entry is trimmed, lowercased, reduced from a URL or subdomain to the registrable domain and converted to Punycode when it is internationalised. The same text sent twice returns one result. Two spellings of one domain return two results and are billed as two.
+     *
+     * @param {ApifreaksApi.BulkDomainAvailabilityCheckV2Request} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.BadGatewayError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     await client.bulkDomainAvailabilityCheckV2({
+     *         apiKey: "apiKey",
+     *         domainNames: ["domainNames"]
+     *     })
+     */
+    public bulkDomainAvailabilityCheckV2(
+        request: ApifreaksApi.BulkDomainAvailabilityCheckV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): core.HttpResponsePromise<ApifreaksApi.BulkDomainAvailabilityCheckV2Response> {
+        return core.HttpResponsePromise.fromPromise(this.__bulkDomainAvailabilityCheckV2(request, requestOptions));
+    }
+
+    private async __bulkDomainAvailabilityCheckV2(
+        request: ApifreaksApi.BulkDomainAvailabilityCheckV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): Promise<core.WithRawResponse<ApifreaksApi.BulkDomainAvailabilityCheckV2Response>> {
+        const { apiKey, format, source, ..._body } = request;
+        const _queryParams: Record<string, unknown> = {
+            apiKey,
+            format: format != null ? format : undefined,
+            source: source != null ? source : undefined,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.ApifreaksApiEnvironment.Default,
+                "v2.0/domain/availability",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as ApifreaksApi.BulkDomainAvailabilityCheckV2Response,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new ApifreaksApi.BadRequestError(
+                        _response.error.body as ApifreaksApi.BadRequestErrorBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new ApifreaksApi.UnauthorizedError(
+                        _response.error.body as ApifreaksApi.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ApifreaksApi.PaymentRequiredError(
+                        _response.error.body as ApifreaksApi.PaymentRequiredErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ApifreaksApi.ForbiddenError(
+                        _response.error.body as ApifreaksApi.ForbiddenErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new ApifreaksApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 406:
+                    throw new ApifreaksApi.NotAcceptableError(
+                        _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new ApifreaksApi.ContentTooLargeError(
+                        _response.error.body as ApifreaksApi.ContentTooLargeErrorBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new ApifreaksApi.TooManyRequestsError(
+                        _response.error.body as ApifreaksApi.TooManyRequestsErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new ApifreaksApi.InternalServerError(
+                        _response.error.body as ApifreaksApi.InternalServerErrorBody,
+                        _response.rawResponse,
+                    );
+                case 502:
+                    throw new ApifreaksApi.BadGatewayError(
+                        _response.error.body as ApifreaksApi.BadGatewayErrorBody,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new ApifreaksApi.ServiceUnavailableError(
+                        _response.error.body as ApifreaksApi.ServiceUnavailableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new ApifreaksApi.GatewayTimeoutError(
+                        _response.error.body as ApifreaksApi.GatewayTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.ApifreaksApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/v2.0/domain/availability");
+    }
+
+    /**
+     * The Domain Search API is designed to simplify the process of finding available domain names across all top-level domains (TLDs) and second-level domains (SLDs).
+     *
+     * @param {ApifreaksApi.DomainAvailabilitySuggestionsV2Request} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.RequestTimeoutError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     await client.domainAvailabilitySuggestionsV2({
+     *         apiKey: "apiKey",
+     *         domain: "domain"
+     *     })
+     */
+    public domainAvailabilitySuggestionsV2(
+        request: ApifreaksApi.DomainAvailabilitySuggestionsV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): core.HttpResponsePromise<ApifreaksApi.DomainAvailabilitySuggestionsV2Response> {
+        return core.HttpResponsePromise.fromPromise(this.__domainAvailabilitySuggestionsV2(request, requestOptions));
+    }
+
+    private async __domainAvailabilitySuggestionsV2(
+        request: ApifreaksApi.DomainAvailabilitySuggestionsV2Request,
+        requestOptions?: ApifreaksApiClient.RequestOptions,
+    ): Promise<core.WithRawResponse<ApifreaksApi.DomainAvailabilitySuggestionsV2Response>> {
+        const { apiKey, format, domain, source, sug, count } = request;
+        const _queryParams: Record<string, unknown> = {
+            apiKey,
+            format: format != null ? format : undefined,
+            domain,
+            source: source != null ? source : undefined,
+            sug,
+            count,
+        };
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(this._options?.headers, requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)) ??
+                    environments.ApifreaksApiEnvironment.Default,
+                "v2.0/domain/availability/suggestions",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as ApifreaksApi.DomainAvailabilitySuggestionsV2Response,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new ApifreaksApi.BadRequestError(
+                        _response.error.body as ApifreaksApi.BadRequestErrorBody,
+                        _response.rawResponse,
+                    );
+                case 401:
+                    throw new ApifreaksApi.UnauthorizedError(
+                        _response.error.body as ApifreaksApi.UnauthorizedErrorBody,
+                        _response.rawResponse,
+                    );
+                case 402:
+                    throw new ApifreaksApi.PaymentRequiredError(
+                        _response.error.body as ApifreaksApi.PaymentRequiredErrorBody,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new ApifreaksApi.ForbiddenError(
+                        _response.error.body as ApifreaksApi.ForbiddenErrorBody,
+                        _response.rawResponse,
+                    );
+                case 404:
+                    throw new ApifreaksApi.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 406:
+                    throw new ApifreaksApi.NotAcceptableError(
+                        _response.error.body as ApifreaksApi.NotAcceptableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 408:
+                    throw new ApifreaksApi.RequestTimeoutError(
+                        _response.error.body as ApifreaksApi.RequestTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                case 413:
+                    throw new ApifreaksApi.ContentTooLargeError(
+                        _response.error.body as ApifreaksApi.ContentTooLargeErrorBody,
+                        _response.rawResponse,
+                    );
+                case 429:
+                    throw new ApifreaksApi.TooManyRequestsError(
+                        _response.error.body as ApifreaksApi.TooManyRequestsErrorBody,
+                        _response.rawResponse,
+                    );
+                case 500:
+                    throw new ApifreaksApi.InternalServerError(
+                        _response.error.body as ApifreaksApi.InternalServerErrorBody,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new ApifreaksApi.ServiceUnavailableError(
+                        _response.error.body as ApifreaksApi.ServiceUnavailableErrorBody,
+                        _response.rawResponse,
+                    );
+                case 504:
+                    throw new ApifreaksApi.GatewayTimeoutError(
+                        _response.error.body as ApifreaksApi.GatewayTimeoutErrorBody,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.ApifreaksApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/v2.0/domain/availability/suggestions",
+        );
     }
 
     /**
