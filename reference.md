@@ -8838,6 +8838,120 @@ const response = await client.bulkScreenshotCapture({
 </dl>
 </details>
 
+<details><summary><code>client.ocrPredict(request) -> Promise<ApifreaksApi.OcrPredictResponse></code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+const response = await client.ocrPredict({
+    apiKey: "apiKey",
+    model: "ocr-v1",
+    file: fs.createReadStream("/path/to/file")
+});
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**apiKey:** `string` — Your API key
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model:** `ApifreaksApi.OcrPredictRequestModel` — `ocr-v1` is the general model for documents and photos (250 credits per request). `mini-ocr-v1` reads text CAPTCHAs (150 credits per request) and does not take PDFs, `page_range` or `zone`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**url:** `string` optional — URL of the image or PDF to read. Required when no `file` is sent.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_range:** `string` optional — The pages of a PDF to read, as single pages, ranges or both separated by commas, such as `1,3,5-10`, or `allpages`. Only for PDFs sent to `ocr-v1`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**zone:** `string` optional — The areas of a single image to read, in pixels, as `top:left:height:width` from the top-left corner. Separate several zones with commas. Only for single images sent to `ocr-v1`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**new_line:** `number` optional — Set to 1 to split the text of each file into one string per line.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**file:** `core.file.Uploadable` optional — An image (.png, .jpg, .jpeg, .bmp, .tiff, .gif, .pcx), a PDF, or a ZIP of images, sent in the multipart field named file.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ApifreaksApiClient.RequestOptions` optional — Per-request overrides (timeout, retries, headers, abort signal).
+    
+</dd>
+</dl>
+
+</dd>
+</dl>
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.currencyLatestRates(request) -> Promise<ApifreaksApi.CurrencyLatestRatesResponse></code></summary>
 <dl>
 <dd>

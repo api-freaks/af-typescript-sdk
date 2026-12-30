@@ -7848,6 +7848,108 @@ class ApifreaksApiClient {
         return (0, handleNonStatusCodeError_js_1.handleNonStatusCodeError)(_response.error, _response.rawResponse, "POST", "/v1.0/screenshot");
     }
     /**
+     * Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+     *
+     * @param {ApifreaksApi.OcrPredictRequest} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     import { createReadStream } from "fs";
+     *     await client.ocrPredict({
+     *         apiKey: "apiKey",
+     *         model: "ocr-v1"
+     *     })
+     */
+    ocrPredict(request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__ocrPredict(request, requestOptions));
+    }
+    async __ocrPredict(request, requestOptions) {
+        const _queryParams = {
+            apiKey: request.apiKey,
+            model: request.model,
+            url: request.url,
+            page_range: request.page_range,
+            zone: request.zone,
+            new_line: request.new_line,
+        };
+        const _body = await core.newFormData();
+        if (request.file != null) {
+            await _body.appendFile("file", request.file);
+        }
+        const _maybeEncodedRequest = await _body.getRequest();
+        const _headers = (0, headers_js_1.mergeHeaders)(this._options?.headers, (0, headers_js_1.mergeOnlyDefinedHeaders)({ ..._maybeEncodedRequest.headers }), requestOptions?.headers);
+        const _response = await core.fetcher({
+            url: core.url.join((await core.Supplier.get(this._options.baseUrl)) ??
+                (await core.Supplier.get(this._options.environment)) ??
+                environments.ApifreaksApiEnvironment.Default, "v1.0/ocr/predict"),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            requestType: "file",
+            duplex: _maybeEncodedRequest.duplex,
+            body: _maybeEncodedRequest.body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body, rawResponse: _response.rawResponse };
+        }
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new ApifreaksApi.BadRequestError(_response.error.body, _response.rawResponse);
+                case 401:
+                    throw new ApifreaksApi.UnauthorizedError(_response.error.body, _response.rawResponse);
+                case 402:
+                    throw new ApifreaksApi.PaymentRequiredError(_response.error.body, _response.rawResponse);
+                case 403:
+                    throw new ApifreaksApi.ForbiddenError(_response.error.body, _response.rawResponse);
+                case 404:
+                    throw new ApifreaksApi.NotFoundError(_response.error.body, _response.rawResponse);
+                case 406:
+                    throw new ApifreaksApi.NotAcceptableError(_response.error.body, _response.rawResponse);
+                case 413:
+                    throw new ApifreaksApi.ContentTooLargeError(_response.error.body, _response.rawResponse);
+                case 429:
+                    throw new ApifreaksApi.TooManyRequestsError(_response.error.body, _response.rawResponse);
+                case 500:
+                    throw new ApifreaksApi.InternalServerError(_response.error.body, _response.rawResponse);
+                case 503:
+                    throw new ApifreaksApi.ServiceUnavailableError(_response.error.body, _response.rawResponse);
+                case 504:
+                    throw new ApifreaksApi.GatewayTimeoutError(_response.error.body, _response.rawResponse);
+                default:
+                    throw new errors.ApifreaksApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+        return (0, handleNonStatusCodeError_js_1.handleNonStatusCodeError)(_response.error, _response.rawResponse, "POST", "/v1.0/ocr/predict");
+    }
+    /**
      * Get live forex rates for all world currencies with customizable update frequency
      *
      * @param {ApifreaksApi.CurrencyLatestRatesRequest} request

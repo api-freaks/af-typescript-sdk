@@ -2343,6 +2343,35 @@ export declare class ApifreaksApiClient {
     bulkScreenshotCapture(request: ApifreaksApi.BulkScreenshotCaptureRequest, requestOptions?: ApifreaksApiClient.RequestOptions): core.HttpResponsePromise<ApifreaksApi.BulkScreenshotCaptureResponse>;
     private __bulkScreenshotCapture;
     /**
+     * Send an image, a PDF or a ZIP of images in the multipart field `file`, or a link in `url`. The response holds one entry in OCRText for each image, page, file or zone sent, in the order sent.
+     *
+     * @param {ApifreaksApi.OcrPredictRequest} request
+     * @param {ApifreaksApiClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link ApifreaksApi.BadRequestError}
+     * @throws {@link ApifreaksApi.UnauthorizedError}
+     * @throws {@link ApifreaksApi.PaymentRequiredError}
+     * @throws {@link ApifreaksApi.ForbiddenError}
+     * @throws {@link ApifreaksApi.NotFoundError}
+     * @throws {@link ApifreaksApi.NotAcceptableError}
+     * @throws {@link ApifreaksApi.ContentTooLargeError}
+     * @throws {@link ApifreaksApi.TooManyRequestsError}
+     * @throws {@link ApifreaksApi.InternalServerError}
+     * @throws {@link ApifreaksApi.ServiceUnavailableError}
+     * @throws {@link ApifreaksApi.GatewayTimeoutError}
+     * @throws {@link errors.ApifreaksApiError}
+     * @throws {@link errors.ApifreaksApiTimeoutError}
+     *
+     * @example
+     *     import { createReadStream } from "fs";
+     *     await client.ocrPredict({
+     *         apiKey: "apiKey",
+     *         model: "ocr-v1"
+     *     })
+     */
+    ocrPredict(request: ApifreaksApi.OcrPredictRequest, requestOptions?: ApifreaksApiClient.RequestOptions): core.HttpResponsePromise<ApifreaksApi.OcrPredictResponse>;
+    private __ocrPredict;
+    /**
      * Get live forex rates for all world currencies with customizable update frequency
      *
      * @param {ApifreaksApi.CurrencyLatestRatesRequest} request
